@@ -154,6 +154,12 @@ article b { font-stretch: 62%; font-weight: 800; font-size: calc(var(--slot) * 0
 .cta:active { transform: translateY(2px); }
 .cta[aria-disabled] { background: var(--iron); color: var(--white); cursor: default; transform: none; }
 
+/* ---------- Cinta de texto ---------- */
+
+.ticker { overflow: hidden; background: var(--white); color: var(--black); }
+.ticker p { display: flex; width: max-content; padding: 12px 0; font-size: 17px; font-stretch: 125%; font-weight: 700; white-space: pre; animation: ticker 60s linear infinite; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
 /* ---------- Niveles ---------- */
 
 .tiers, .log { padding: clamp(56px, 8vw, 120px) var(--gutter); }
