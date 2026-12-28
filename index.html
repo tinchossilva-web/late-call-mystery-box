@@ -5,91 +5,81 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Late Call® Mystery Box</title>
   <meta name="description" content="Una caja cerrada. Girá la cinta y fijate quién llama.">
-  <meta name="theme-color" content="#08090a">
+  <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
   <main class="first">
-    <header>
-      <img class="logo" src="/src/wordmark-blanco.png" width="911" height="259" alt="Late Call®">
-      <nav>
-        <a href="#niveles">— niveles</a>
-        <a href="#registro">— registro</a>
-        <button id="sound" type="button" aria-pressed="true">— sonido <span>sí</span></button>
-      </nav>
-    </header>
+    <p class="strip-top">— versión de prueba, sin pagos ni premios —</p>
 
-    <section class="stage" aria-labelledby="title">
-      <canvas id="moon" aria-hidden="true"></canvas>
-      <h1 id="title"><span>Who is</span> <span>calling?</span></h1>
-      <div class="scene" aria-hidden="true">
-        <div class="box" id="box">
-          <i class="glow"></i>
-          <div class="face front"><img src="/src/wordmark-blanco.png" alt=""></div>
-          <div class="face right"><p>Caja [ cerrada ]<br>No abrir<br>antes de hora</p><b class="bars"></b></div>
-          <div class="face left"></div>
-          <div class="lid">
-            <div class="face l-front"></div><div class="face l-right"></div><div class="face l-left"></div><div class="face l-top"></div>
-          </div>
-        </div>
-        <i class="floor"></i>
+    <section class="hero" id="hero">
+      <div class="media" aria-hidden="true">
+        <img src="/src/media/hero.webp" width="1600" height="900" alt="" fetchpriority="high">
+        <video id="film" src="/src/media/hero.mp4" muted playsinline preload="auto" disablepictureinpicture tabindex="-1"></video>
       </div>
+      <header>
+        <nav aria-label="Secciones">
+          <a href="#niveles">— niveles</a>
+          <a href="#registro">— registro</a>
+        </nav>
+        <h1><img src="/src/wordmark-blanco.png" width="911" height="259" alt="Late Call® Mystery Box"></h1>
+        <button id="sound" type="button" aria-pressed="true">— sonido <span>sí</span></button>
+      </header>
     </section>
+
+    <div class="ticker" aria-hidden="true"><p id="ticker"></p></div>
 
     <section class="reel" id="reel" aria-label="Ruleta">
       <div class="strip" id="strip" aria-hidden="true"></div>
       <div class="needle" id="needle" aria-hidden="true"><i></i></div>
     </section>
 
-    <section class="action">
-      <p class="note">Versión de prueba. No se paga y no entrega premios.</p>
-      <button id="spin" class="cta" type="button">Abrir caja</button>
-      <p class="keys">o apretá la barra espaciadora</p>
-    </section>
+    <button id="spin" class="cta" type="button">Abrir caja</button>
   </main>
 
-  <div class="ticker" aria-hidden="true"><p><span>— who is calling? — caja [ cerrada ] — lote 000 — livinginyourmind — your signal’s been logged </span><span>— who is calling? — caja [ cerrada ] — lote 000 — livinginyourmind — your signal’s been logged </span><span>— who is calling? — caja [ cerrada ] — lote 000 — livinginyourmind — your signal’s been logged </span><span>— who is calling? — caja [ cerrada ] — lote 000 — livinginyourmind — your signal’s been logged </span></p></div>
-
   <section class="tiers" id="niveles" aria-labelledby="tiers-title">
-    <h2 id="tiers-title">Cuatro formas de que te llamen</h2>
+    <h2 id="tiers-title">— niveles</h2>
     <ol id="tiers"></ol>
   </section>
 
   <section class="log" id="registro" aria-labelledby="log-title">
     <div class="log-head">
-      <h2 id="log-title">Registro de llamadas</h2>
-      <button id="clear" type="button" hidden>— borrar registro</button>
+      <h2 id="log-title">— registro de llamadas</h2>
+      <button id="clear" type="button" hidden>Borrar registro</button>
     </div>
     <ul id="log"></ul>
   </section>
 
   <footer>
+    <img src="/src/wordmark-blanco.png" width="911" height="259" alt="Late Call®">
     <p>who are you when nobody’s watching</p>
-    <a href="https://www.instagram.com/late.call/" rel="noopener" target="_blank">— @late.call</a>
+    <a href="https://www.instagram.com/late.call/" rel="noopener" target="_blank">Instagram</a>
   </footer>
 
   <dialog id="result" aria-labelledby="r-tier">
-    <div class="ticket" id="ticket">
-      <img src="/src/wordmark-negro.png" width="906" height="168" alt="Late Call®">
-      <svg id="r-code" class="code" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <p class="r-name" id="r-name"></p>
-      <h2 id="r-tier" tabindex="-1"></h2>
-      <dl>
-        <div><dt>Serie</dt><dd id="r-serial"></dd></div>
-        <div><dt>Lote</dt><dd>000 [ prueba ]</dd></div>
-        <div><dt>Hora</dt><dd id="r-time"></dd></div>
-        <div><dt>Probabilidad</dt><dd id="r-odds"></dd></div>
-      </dl>
-      <p class="thanks">Thank you, please come again</p>
+    <div class="sheet">
+      <div class="shot"><img id="r-img" width="660" height="570" alt=""></div>
+      <div class="info">
+        <p id="r-name"></p>
+        <h2 id="r-tier" tabindex="-1"></h2>
+        <p id="r-line"></p>
+        <dl>
+          <div><dt>Serie</dt><dd id="r-serial"></dd></div>
+          <div><dt>Lote</dt><dd>000 [ prueba ]</dd></div>
+          <div><dt>Hora</dt><dd id="r-time"></dd></div>
+          <div><dt>Probabilidad</dt><dd id="r-odds"></dd></div>
+        </dl>
+        <svg id="r-code" class="code" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <button id="again" class="cta" type="button">Girar otra vez</button>
+        <div class="more">
+          <button id="share" type="button">— compartir</button>
+          <button id="close" type="button">— cerrar</button>
+        </div>
+        <p id="toast" role="status"></p>
+      </div>
     </div>
-    <div class="r-actions">
-      <button id="again" class="cta" type="button">Girar otra vez</button>
-      <button id="share" class="ghost" type="button">Compartir</button>
-      <button id="close" class="ghost" type="button">Cerrar</button>
-    </div>
-    <p id="toast" role="status"></p>
   </dialog>
   <p id="live" class="sr" role="status"></p>
 

@@ -1,6 +1,6 @@
 # Late Call® Mystery Box
 
-Ruleta de apertura de caja, estilo Counter-Strike. Es una versión de prueba: no cobra, no entrega premios y no muestra prendas.
+Ruleta de apertura de caja, estilo Counter-Strike, con una valija modelada y renderizada para el proyecto. Es una versión de prueba: no cobra, no entrega premios y no muestra prendas.
 
 ## Correrla
 
@@ -21,7 +21,7 @@ npm run build    # genera dist/
 | Duración y curva del giro | `src/motion.js` |
 | Sonidos | `src/audio.js` |
 | Colores, tipografía y tamaños | `src/style.css` |
-| Trama de puntos | `src/halftone.js` |
+| Fotos de la valija y video de portada | `src/media/`, generados con `render/case.py` |
 | Imagen para compartir | `src/share.js` |
 | Cinta, resultado y registro | `src/main.js` |
 | Textos | `index.html` |
@@ -39,9 +39,24 @@ npm run build    # genera dist/
 
 El sorteo corre en el navegador, así que cualquiera puede alterarlo, y las series no quedan registradas en ningún lado. Con premios reales el sorteo y las series tienen que pasar a un servidor, y conviene consultar las reglas de sorteos que correspondan.
 
+## Volver a renderizar la valija
+
+Solo hace falta si cambia el modelo, el logo o los materiales. Usa Blender como paquete de Python (3.13) y `ffmpeg`.
+
+```bash
+pip install bpy scikit-image pillow
+for t in comun raro epico secreto; do
+  python render/case.py still $t /tmp/$t.png 110
+  python render/finish.py /tmp/$t.png src/media/$t.webp
+done
+mkdir -p /tmp/hero && python render/case.py hero /tmp/hero 0 30 36 1600
+sh render/film.sh /tmp/hero
+```
+
 ## Dependencias
 
 - [Vite](https://vite.dev) para compilar (MIT)
-- [Archivo](https://github.com/Omnibus-Type/Archivo) y [Share Tech Mono](https://fonts.google.com/specimen/Share+Tech+Mono), servidas desde el propio sitio con Fontsource (OFL)
+- [Archivo](https://github.com/Omnibus-Type/Archivo), servida desde el propio sitio con Fontsource (OFL)
+- [Blender](https://www.blender.org) (`bpy`), solo para generar las imágenes; no se carga en la web
 
-No usa librerías de animación: la cinta, la caja 3D y el audio son CSS y APIs del navegador.
+No usa librerías de animación: la cinta y el audio son APIs del navegador.

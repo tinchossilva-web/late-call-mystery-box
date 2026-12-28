@@ -1,9 +1,9 @@
 import { TIERS, byId, draw, randomInt, serial } from './tiers.js';
 import { CURVE, DURATION, crossings } from './motion.js';
 import { scheduleTicks, setSound, stopSound, unlock } from './audio.js';
-import { halftone, rings, sphere } from './halftone.js';
 import { code39 } from './barcode.js';
 import { share } from './share.js';
+import { PHOTO } from './photos.js';
 
 const $ = (id) => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -11,33 +11,6 @@ const store = {
   get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
   set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* modo privado */ } },
 };
-
-/* ---------- Trama: se dibuja una sola vez por nivel ---------- */
-
-const ART = {
-  comun: ['#6f757c', (u, v) => Math.max(0, 0.42 - Math.hypot(u, v - 0.1) * 0.42)],
-  raro: ['#ffffff', sphere(0.82)],
-  epico: ['#08090a', sphere(0.86, 0.5, 0.55)],
-  secreto: ['#08090a', rings(3, 1)],
-};
-
-function paintArt() {
-  const size = 440;
-  for (const [id, [color, field]] of Object.entries(ART)) {
-    const c = Object.assign(document.createElement('canvas'), { width: size, height: size });
-    halftone(c.getContext('2d'), size, size, 20, color, field);
-    c.toBlob((b) => document.documentElement.style.setProperty(`--art-${id}`, `url(${URL.createObjectURL(b)})`));
-  }
-}
-
-function paintMoon() {
-  const el = $('moon');
-  const dpr = Math.min(2, devicePixelRatio || 1);
-  const size = Math.round(el.clientWidth * dpr);
-  if (!size || el.width === size) return;
-  el.width = el.height = size;
-  halftone(el.getContext('2d'), size, size, size / 46, '#dfe3e8', sphere(0.98, -0.62, -0.5));
-}
 
 /* ---------- Cinta ---------- */
 
@@ -47,7 +20,7 @@ const LAND = 51;    // ítem ganador
 const strip = $('strip');
 const cards = Array.from({ length: COUNT }, () => {
   const el = document.createElement('div');
-  el.innerHTML = '<article><span></span><i></i><b></b></article>';
+  el.innerHTML = '<img width="660" height="570" alt="" decoding="sync"><span></span><b></b>';
   strip.append(el);
   return el;
 });
@@ -62,8 +35,9 @@ function renderCards() {
     const t = items[i];
     if (el.dataset.tier === t.id) return;
     el.dataset.tier = t.id;
-    el.querySelector('span').textContent = t.label;
-    el.querySelector('b').textContent = t.name;
+    el.firstElementChild.src = PHOTO[t.id];
+    el.querySelector('span').textContent = `Caja [ ${t.name} ]`;
+    el.querySelector('b').textContent = t.label;
   });
 }
 
@@ -89,8 +63,7 @@ let current = null;
 async function spin() {
   if (busy) return;
   busy = true;
-  $('result').close();
-  document.body.classList.add('spinning');
+  if ($('result').open) $('result').close();
   $('spin').setAttribute('aria-disabled', 'true');
   $('spin').textContent = 'Llamando…';
   $('live').textContent = 'Girando';
@@ -103,6 +76,7 @@ async function spin() {
   const from = position;
   const to = LAND + 0.1 + randomInt(801) / 1000;
 
+  openCase();
   // Si el navegador tarda en habilitar el audio, el giro no lo espera.
   await Promise.race([unlock(), new Promise((r) => setTimeout(r, 120))]);
 
@@ -127,11 +101,23 @@ async function spin() {
   await new Promise((r) => setTimeout(r, tier.id === 'secreto' ? 1200 : 650));
   remember();
   reveal();
-  document.body.classList.remove('spinning');
   $('spin').removeAttribute('aria-disabled');
   $('spin').textContent = 'Abrir caja';
   $('live').textContent = '';
   busy = false;
+}
+
+/* La valija del video se abre al girar y vuelve a estar cerrada cuando se va el resultado. */
+const film = $('film');
+
+function openCase() {
+  if (calm.matches) return;
+  film.currentTime = 0;
+  film.play().then(() => $('hero').classList.add('open'), () => { /* ahorro de batería: queda la foto */ });
+}
+
+function closeCase() {
+  if (!busy) $('hero').classList.remove('open');
 }
 
 /** La aguja cede con cada carta, como la lengüeta de una rueda. */
@@ -165,8 +151,9 @@ function drawCode(svg, text) {
 
 function reveal() {
   const { tier, code, when } = current;
-  $('ticket').dataset.tier = tier.id;
-  $('r-name').textContent = `[ ${tier.name} ]`;
+  $('r-img').src = PHOTO[tier.id];
+  $('r-name').textContent = `Caja [ ${tier.name} ]`;
+  $('r-line').textContent = tier.line;
   $('r-tier').textContent = tier.label;
   $('r-serial').textContent = code;
   $('r-time').textContent = when;
@@ -195,8 +182,8 @@ function renderLog() {
   }
   $('log').replaceChildren(...log.map((e) => {
     const li = document.createElement('li');
-    li.dataset.tier = e.tier;
-    for (const text of [e.when, byId[e.tier].name, byId[e.tier].label, e.code]) {
+    li.append(Object.assign(new Image(660, 570), { src: PHOTO[e.tier], alt: '' }));
+    for (const text of [e.when, `Caja [ ${byId[e.tier].name} ]`, byId[e.tier].label, e.code]) {
       li.append(Object.assign(document.createElement('span'), { textContent: text }));
     }
     return li;
@@ -206,7 +193,9 @@ function renderLog() {
 /* ---------- Arranque ---------- */
 
 $('tiers').innerHTML = TIERS.map((t) => `
-  <li data-tier="${t.id}"><strong>${t.weight}<small>%</small></strong><h3>${t.label}</h3><p>${t.name}. ${t.line}</p></li>`).join('');
+  <li><img src="${PHOTO[t.id]}" width="660" height="570" alt=""><h3>Caja [ ${t.name} ] ${t.label}</h3><p>${t.weight} %</p></li>`).join('');
+const phrases = ['who is calling?', 'caja 000 [ cerrada ]', 'livinginyourmind', 'your signal’s been logged', 'we design to stay in your head'];
+$('ticker').textContent = phrases.map((p) => `— ${p.toUpperCase()}   `).join('').repeat(6);
 
 let sound = store.get('lc-sound', true);
 const showSound = () => {
@@ -218,8 +207,9 @@ $('sound').onclick = () => { sound = !sound; store.set('lc-sound', sound); showS
 
 $('spin').onclick = spin;
 $('again').onclick = spin;
+$('result').addEventListener('close', closeCase);
 $('close').onclick = () => $('result').close();
-$('result').onclick = (e) => { if (e.target === $('result')) $('result').close(); };
+$('result').onclick = (e) => { if (e.target === e.currentTarget) $('result').close(); };
 $('clear').onclick = () => { log = []; store.set('lc-log', log); renderLog(); };
 $('share').onclick = async () => {
   $('share').disabled = true;
@@ -233,15 +223,6 @@ addEventListener('keydown', (e) => {
   spin();
 });
 
-// La caja acompaña apenas al mouse.
-if (matchMedia('(hover: hover)').matches && !calm.matches) {
-  addEventListener('pointermove', (e) => {
-    $('box').style.setProperty('--turn', `${(e.clientX / innerWidth - 0.5) * 22}deg`);
-  }, { passive: true });
-}
-
-paintArt();
-new ResizeObserver(paintMoon).observe($('moon'));
 renderCards();
 place(position);
 renderLog();
