@@ -6,7 +6,7 @@ const rack = $('rack'), caption = $('caption'), panel = $('open');
 const src = (id, view) => `/ropa/${id}-${view}.webp`;
 const label = (p) => p.color ? `${p.name} ${p.color.toLowerCase()}` : p.name;
 const CATALOGO = PIEZAS.filter((p) => !p.of);
-const PERCHERO = CATALOGO.filter((p) => !p.sold);
+const PERCHERO = CATALOGO.filter((p) => p.rack);
 let current = PIEZAS[0];
 
 $('ticker').innerHTML = '<span>Late Call®</span><span>who is calling?</span>'.repeat(24);
@@ -65,7 +65,7 @@ function show(p) {
   const family = PIEZAS.filter((q) => p.color && q.name === p.name);
   $('o-tags').replaceChildren(...family.map((q) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = `tag ${q.dark ? 'dark' : q.tone ?? ''}`; b.textContent = q.color;
+    b.type = 'button'; b.className = `tag ${q.dark ? 'dark' : ''}`; b.textContent = q.color;
     b.setAttribute('aria-pressed', q === p);
     b.onclick = () => { show(q); $('o-tags').querySelector('[aria-pressed="true"]').focus(); };
     return b;
