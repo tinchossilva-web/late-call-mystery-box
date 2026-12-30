@@ -20,7 +20,7 @@ const LAND = 51;    // ítem ganador
 const strip = $('strip');
 const cards = Array.from({ length: COUNT }, () => {
   const el = document.createElement('div');
-  el.innerHTML = '<img width="660" height="570" alt="" decoding="sync"><span></span><b></b>';
+  el.innerHTML = '<img width="600" height="1150" alt="" decoding="sync">';
   strip.append(el);
   return el;
 });
@@ -36,8 +36,6 @@ function renderCards() {
     if (el.dataset.tier === t.id) return;
     el.dataset.tier = t.id;
     el.firstElementChild.src = PHOTO[t.id];
-    el.querySelector('span').textContent = `Caja [ ${t.name} ]`;
-    el.querySelector('b').textContent = t.label;
   });
 }
 
@@ -102,27 +100,18 @@ async function spin() {
   remember();
   reveal();
   $('spin').removeAttribute('aria-disabled');
-  $('spin').textContent = 'Abrir caja';
+  $('spin').textContent = 'Atender';
   $('live').textContent = '';
   busy = false;
 }
 
-/* La valija del video se abre al girar y vuelve a estar cerrada cuando se va el resultado. */
-const film = $('film');
+/* La luz de atrás se enciende mientras suena y se calma cuando se va el resultado. */
+const openCase = () => $('hero').classList.add('open');
+const closeCase = () => { if (!busy) $('hero').classList.remove('open'); };
 
-function openCase() {
-  if (calm.matches) return;
-  film.currentTime = 0;
-  film.play().then(() => $('hero').classList.add('open'), () => { /* ahorro de batería: queda la foto */ });
-}
-
-function closeCase() {
-  if (!busy) $('hero').classList.remove('open');
-}
-
-/** La aguja cede con cada carta, como la lengüeta de una rueda. */
+/** La lágrima late con cada prenda que cruza. */
 function flickNeedle(run, times) {
-  const needle = $('needle').firstElementChild;
+  const needle = $('needle');
   let next = 0, last = -Infinity;
   const frame = () => {
     if (run.playState !== 'running') return;
@@ -131,7 +120,7 @@ function flickNeedle(run, times) {
     while (next < times.length && times[next] <= now) { next++; hit = true; }
     if (hit && now - last > 70) {
       const gap = (times[next] ?? now + 600) - now;
-      needle.animate({ transform: ['rotate(0)', `rotate(${gap > 200 ? 3 : 1.6}deg)`, 'rotate(0)'] }, { duration: Math.min(260, 90 + gap / 3), easing: 'ease-out' });
+      needle.animate({ opacity: [1, gap > 200 ? 0.35 : 0.6, 1] }, { duration: Math.min(260, 90 + gap / 3), easing: 'ease-out' });
       last = now;
     }
     requestAnimationFrame(frame);
@@ -152,7 +141,7 @@ function drawCode(svg, text) {
 function reveal() {
   const { tier, code, when } = current;
   $('r-img').src = PHOTO[tier.id];
-  $('r-name').textContent = `Caja [ ${tier.name} ]`;
+  $('r-name').textContent = tier.name;
   $('r-line').textContent = tier.line;
   $('r-tier').textContent = tier.label;
   $('r-serial').textContent = code;
@@ -169,21 +158,23 @@ function reveal() {
 let log = store.get('lc-log', []).filter((e) => byId[e?.tier]);
 
 function remember() {
+  erased = null;
   log = [{ tier: current.tier.id, code: current.code, when: current.when }, ...log].slice(0, 10);
   store.set('lc-log', log);
   renderLog();
 }
 
 function renderLog() {
-  $('clear').hidden = !log.length;
+  $('clear').hidden = !log.length && !erased;
+  $('clear').textContent = erased ? 'Deshacer' : 'Borrar registro';
   if (!log.length) {
-    $('log').innerHTML = '<li class="empty">Todavía no llamó nadie. Abrí la primera caja.</li>';
+    $('log').innerHTML = '<li class="empty">Todavía no llamó nadie. Atendé la primera.</li>';
     return;
   }
   $('log').replaceChildren(...log.map((e) => {
     const li = document.createElement('li');
-    li.append(Object.assign(new Image(660, 570), { src: PHOTO[e.tier], alt: '' }));
-    for (const text of [e.when, `Caja [ ${byId[e.tier].name} ]`, byId[e.tier].label, e.code]) {
+    li.append(Object.assign(new Image(600, 1150), { src: PHOTO[e.tier], alt: '' }));
+    for (const text of [e.when, byId[e.tier].name, byId[e.tier].label, e.code]) {
       li.append(Object.assign(document.createElement('span'), { textContent: text }));
     }
     return li;
@@ -193,10 +184,7 @@ function renderLog() {
 /* ---------- Arranque ---------- */
 
 $('tiers').innerHTML = TIERS.map((t) => `
-  <li><img src="${PHOTO[t.id]}" width="660" height="570" alt=""><h3>Caja [ ${t.name} ] ${t.label}</h3><p>${t.weight} %</p></li>`).join('');
-const phrases = ['who is calling?', 'caja 000 [ cerrada ]', 'livinginyourmind', 'your signal’s been logged', 'we design to stay in your head'];
-$('ticker').textContent = phrases.map((p) => `— ${p.toUpperCase()}   `).join('').repeat(6);
-
+  <li><img src="${PHOTO[t.id]}" width="600" height="1150" alt="" loading="lazy"><h3>${t.name}</h3><p>${t.label}, ${t.weight} %</p></li>`).join('');
 let sound = store.get('lc-sound', true);
 const showSound = () => {
   setSound(sound);
@@ -210,7 +198,12 @@ $('again').onclick = spin;
 $('result').addEventListener('close', closeCase);
 $('close').onclick = () => $('result').close();
 $('result').onclick = (e) => { if (e.target === e.currentTarget) $('result').close(); };
-$('clear').onclick = () => { log = []; store.set('lc-log', log); renderLog(); };
+let erased = null;
+$('clear').onclick = () => {
+  if (erased) { log = erased; erased = null; } else { erased = log; log = []; }
+  store.set('lc-log', log);
+  renderLog();
+};
 $('share').onclick = async () => {
   $('share').disabled = true;
   try { $('toast').textContent = await share(current); }

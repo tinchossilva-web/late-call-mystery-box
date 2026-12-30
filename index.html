@@ -3,86 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Late Call® Mystery Box</title>
-  <meta name="description" content="Una caja cerrada. Girá la cinta y fijate quién llama.">
-  <meta name="theme-color" content="#ffffff">
+  <title>Late Call®, catálogo</title>
+  <meta name="description" content="Las prendas de Late Call, colgadas. Elegí una y mirala de cerca.">
+  <meta name="theme-color" content="#f3f4f5">
   <meta name="robots" content="noindex">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/src/style.css">
+  <link rel="stylesheet" href="/src/base.css">
+  <link rel="stylesheet" href="/src/percha/percha.css">
 </head>
-<body>
-  <main class="first">
-    <p class="strip-top">— versión de prueba, sin pagos ni premios —</p>
-
-    <section class="hero" id="hero">
-      <div class="media" aria-hidden="true">
-        <img src="/src/media/hero.webp" width="1600" height="900" alt="" fetchpriority="high">
-        <video id="film" src="/src/media/hero.mp4" muted playsinline preload="auto" disablepictureinpicture tabindex="-1"></video>
-      </div>
-      <header>
-        <nav aria-label="Secciones">
-          <a href="#niveles">— niveles</a>
-          <a href="#registro">— registro</a>
-        </nav>
-        <h1><img src="/src/wordmark-blanco.png" width="911" height="259" alt="Late Call® Mystery Box"></h1>
-        <button id="sound" type="button" aria-pressed="true">— sonido <span>sí</span></button>
+<body class="grain">
+  <a class="skip" href="#catalogo">Ir al catálogo</a>
+  <main>
+    <section class="shop" id="perchero" aria-labelledby="shop-title">
+      <header class="top">
+        <a href="#catalogo">Catálogo</a>
+        <a class="logo" href="/" aria-label="Late Call, inicio"><img src="/src/wordmark-negro.png" width="911" height="259" alt=""></a>
+        <a href="/mystery-box.html">Mystery Box</a>
       </header>
+      <h1 class="sr" id="shop-title">Late Call®, catálogo</h1>
+      <div class="stage">
+        <div class="rail" aria-hidden="true"><i></i><b></b><i></i></div>
+        <ul class="rack" id="rack"></ul>
+        <p class="caption" id="caption" aria-hidden="true"></p>
+      </div>
+      <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
     </section>
 
-    <div class="ticker" aria-hidden="true"><p id="ticker"></p></div>
-
-    <section class="reel" id="reel" aria-label="Ruleta">
-      <div class="strip" id="strip" aria-hidden="true"></div>
-      <div class="needle" id="needle" aria-hidden="true"><i></i></div>
+    <section class="signal" id="senal" aria-labelledby="signal-title">
+      <video id="film" muted loop playsinline preload="none" poster="/img/cara.webp" width="864" height="1080" aria-label="Una cara en blanco y negro parpadea y te mira, con una lágrima rosa cromada"></video>
+      <h2 id="signal-title" lang="en">who is calling?</h2>
+      <button class="pill" type="button" id="film-toggle">Pausar video</button>
     </section>
 
-    <button id="spin" class="cta" type="button">Abrir caja</button>
+    <section class="catalogue" id="catalogo" aria-labelledby="cat-title">
+      <h2 id="cat-title">Catálogo</h2>
+      <ul id="pieces"></ul>
+    </section>
+
+    <section class="door" aria-labelledby="door-title">
+      <a href="/mystery-box.html">
+        <span class="rail" aria-hidden="true"><b></b></span>
+        <img src="/src/media/secreto.webp" width="600" height="1150" alt="" loading="lazy">
+        <h2 id="door-title">Mystery Box</h2>
+        <span class="pill">Entrar</span>
+      </a>
+    </section>
   </main>
 
-  <section class="tiers" id="niveles" aria-labelledby="tiers-title">
-    <h2 id="tiers-title">— niveles</h2>
-    <ol id="tiers"></ol>
-  </section>
-
-  <section class="log" id="registro" aria-labelledby="log-title">
-    <div class="log-head">
-      <h2 id="log-title">— registro de llamadas</h2>
-      <button id="clear" type="button" hidden>Borrar registro</button>
-    </div>
-    <ul id="log"></ul>
-  </section>
-
-  <footer>
-    <img src="/src/wordmark-blanco.png" width="911" height="259" alt="Late Call®">
-    <p>who are you when nobody’s watching</p>
+  <footer class="foot">
+    <p lang="en">who are you when nobody’s watching</p>
     <a href="https://www.instagram.com/late.call/" rel="noopener" target="_blank">Instagram</a>
   </footer>
 
-  <dialog id="result" aria-labelledby="r-tier">
-    <div class="sheet">
-      <div class="shot"><img id="r-img" width="660" height="570" alt=""></div>
-      <div class="info">
-        <p id="r-name"></p>
-        <h2 id="r-tier" tabindex="-1"></h2>
-        <p id="r-line"></p>
-        <dl>
-          <div><dt>Serie</dt><dd id="r-serial"></dd></div>
-          <div><dt>Lote</dt><dd>000 [ prueba ]</dd></div>
-          <div><dt>Hora</dt><dd id="r-time"></dd></div>
-          <div><dt>Probabilidad</dt><dd id="r-odds"></dd></div>
-        </dl>
-        <svg id="r-code" class="code" preserveAspectRatio="none" aria-hidden="true"></svg>
-        <button id="again" class="cta" type="button">Girar otra vez</button>
-        <div class="more">
-          <button id="share" type="button">— compartir</button>
-          <button id="close" type="button">— cerrar</button>
-        </div>
-        <p id="toast" role="status"></p>
-      </div>
+  <dialog class="open grain" id="open" aria-labelledby="o-name">
+    <button class="x label" id="o-close" type="button">Cerrar <span aria-hidden="true">×</span></button>
+    <button class="step prev" id="o-prev" type="button" aria-label="Prenda anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+    <button class="step next" id="o-next" type="button" aria-label="Prenda siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    <div class="piece" id="o-piece"><img class="f" id="o-front" alt=""><img class="b" id="o-back" alt=""></div>
+    <div class="tags" id="o-tags" role="group" aria-label="Color"></div>
+    <div class="words">
+      <h2 id="o-name" tabindex="-1"></h2>
+      <div class="sides" role="group" aria-label="Lado"><button type="button" id="o-f" aria-pressed="true">Frente</button><button type="button" id="o-b" aria-pressed="false">Espalda</button></div>
     </div>
   </dialog>
-  <p id="live" class="sr" role="status"></p>
-
-  <script type="module" src="/src/main.js"></script>
+  <script type="module" src="/src/percha/percha.js"></script>
 </body>
 </html>
