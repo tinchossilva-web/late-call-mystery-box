@@ -34,6 +34,10 @@
 .catalogue .cap { display: block; margin-top: 18px; color: var(--mute); font-size: 13px; }
 @media (hover: hover) { .catalogue button:hover img { opacity: 0; } .catalogue button:hover img + img { opacity: 1; } .catalogue button:hover .cap { color: var(--ink); } }
 
+.sold { display: block; margin-top: 4px; color: var(--ink); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.sold:empty { display: none; }
+.words .sold { margin-top: 8px; text-align: center; }
+
 /* ---------- Prenda elegida ---------- */
 .open { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; overflow: hidden; color: var(--ink); background: var(--veil); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 .open[open] { display: grid; grid-template-rows: 1fr auto; justify-items: center; animation: fade 0.35s; }
@@ -61,6 +65,7 @@
 .tag { position: relative; width: 44px; height: 88px; padding-top: 26px; background: #fff; color: #101012; clip-path: polygon(28% 0, 72% 0, 100% 14%, 100% 100%, 0 100%, 0 14%); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; }
 .tag::before { content: ''; position: absolute; top: 9px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--wall); }
 .tag.dark { background: var(--tag); color: #fff; }
+.tag.gray { background: #b9babd; }
 .tag[aria-pressed='true'] { text-decoration: underline; text-underline-offset: 4px; }
 .tag:focus-visible { outline-offset: -5px; outline-color: currentColor; }
 
