@@ -23,13 +23,6 @@
 @keyframes arrive { from { translate: 60vw 0; opacity: 0; } }
 @keyframes swing { 0% { rotate: -9deg; } 30% { rotate: 6deg; } 55% { rotate: -3deg; } 78% { rotate: 1.2deg; } 100% { rotate: 0deg; } }
 
-/* ---------- Aura: la tira ocupa todo el alto y corre de costado con el scroll ---------- */
-.aura { --run: max(0px, 100svh * 5120 / 1080 - 100vw); height: calc(100svh + var(--run) * 0.7); background: #1b1b1c; }
-.aura .view { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.aura picture { display: contents; }
-.aura img { height: 100%; width: auto; min-width: 100%; max-width: none; object-fit: cover; will-change: transform; }
-@media (prefers-reduced-motion: reduce) { .aura { height: 100svh; } .aura .view { overflow-x: auto; } }
-
 /* ---------- Catálogo ---------- */
 .catalogue { padding: clamp(40px, 6vw, 90px) var(--gut) clamp(60px, 9vw, 130px); }
 .catalogue h2 { font-size: clamp(22px, 2.4vw, 36px); }
