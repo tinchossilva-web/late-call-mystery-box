@@ -1,7 +1,7 @@
 :root { --h: min(49svh, 34vw); --turn: 0.75s cubic-bezier(0.3, 1.25, 0.5, 1); }
 
 /* ---------- Perchero ---------- */
-.shop { position: relative; height: 100svh; min-height: 460px; overflow: clip; display: grid; grid-template-rows: auto 1fr auto; background: radial-gradient(90% 70% at 50% 0%, #fff 0%, var(--lit) 38%, var(--wall) 100%); }
+.shop { position: relative; height: 100svh; min-height: 460px; overflow: clip; display: grid; grid-template-rows: auto 1fr auto; background: var(--studio); }
 .stage { position: relative; }
 .stage .rail { position: absolute; z-index: 2; left: 50%; top: 13%; width: min(76vw, 1240px); translate: -50% 0; }
 .rack { position: absolute; left: 50%; top: 13%; width: min(66vw, 1080px); translate: -50% 0; display: flex; justify-content: center; }
@@ -9,7 +9,7 @@
 .slot.on { position: relative; z-index: 1; max-width: calc(var(--h) * 1.06); flex-grow: 5; }
 .slot button { position: relative; width: 100%; height: var(--h); margin-top: calc((var(--flange) - var(--bar)) / 2 - var(--h) * 0.011); perspective: 1400px; perspective-origin: 50% 30%; }
 .turn { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 0; transition: transform var(--turn); }
-.turn img { position: absolute; top: 0; left: 50%; height: 100%; width: auto; max-width: none; translate: -50% 0; backface-visibility: hidden; filter: drop-shadow(0 10px 12px rgb(20 22 28 / 0.1)); transition: opacity 0.22s 0.1s; }
+.turn img { position: absolute; top: 0; left: 50%; height: 100%; width: auto; max-width: none; translate: -50% 0; backface-visibility: hidden; filter: drop-shadow(0 10px 12px rgb(var(--shade) / calc(0.1 * var(--deep)))); transition: opacity 0.22s 0.1s; }
 .turn .front { transform: rotateY(-78deg); opacity: 0; }
 .slot.on .turn { transform: rotateY(78deg); }
 .slot.on .front { opacity: 1; }
@@ -23,38 +23,24 @@
 @keyframes arrive { from { translate: 60vw 0; opacity: 0; } }
 @keyframes swing { 0% { rotate: -9deg; } 30% { rotate: 6deg; } 55% { rotate: -3deg; } 78% { rotate: 1.2deg; } 100% { rotate: 0deg; } }
 
-/* ---------- Video ---------- */
-.signal { position: relative; display: grid; justify-items: center; gap: 22px; padding: clamp(60px, 9vw, 130px) var(--gut); background: radial-gradient(46svh 30svh at 50% 24svh, rgb(255 255 255 / 0.95), transparent), linear-gradient(var(--wall), #ececee 22%, #e6e7e9 78%, var(--wall)); text-align: center; }
-.signal video { width: min(100%, 66svh); height: auto; aspect-ratio: 4 / 5; mask: linear-gradient(#0000, #000 12% 84%, #0000), linear-gradient(90deg, #0000, #000 13% 87%, #0000); mask-composite: intersect; }
-.signal h2 { font-size: clamp(30px, 6.4vw, 104px); margin-top: clamp(-70px, -5vw, -28px); position: relative; }
-
 /* ---------- Catálogo ---------- */
 .catalogue { padding: clamp(40px, 6vw, 90px) var(--gut) clamp(60px, 9vw, 130px); }
 .catalogue h2 { font-size: clamp(22px, 2.4vw, 36px); }
 .catalogue ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px clamp(10px, 2vw, 34px); margin-top: clamp(24px, 3.4vw, 54px); }
 .catalogue button { display: block; width: 100%; text-align: center; }
 .catalogue .pic { position: relative; display: block; aspect-ratio: 4 / 5; }
-.catalogue img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 0; filter: drop-shadow(0 12px 14px rgb(20 22 28 / 0.12)); transition: opacity 0.35s; }
+.catalogue img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 0; filter: drop-shadow(0 12px 14px rgb(var(--shade) / calc(0.12 * var(--deep)))); transition: opacity 0.35s; }
 .catalogue img + img { opacity: 0; }
 .catalogue .cap { display: block; margin-top: 18px; color: var(--mute); font-size: 13px; }
 @media (hover: hover) { .catalogue button:hover img { opacity: 0; } .catalogue button:hover img + img { opacity: 1; } .catalogue button:hover .cap { color: var(--ink); } }
 
-/* ---------- Puerta a la Mystery Box ---------- */
-.door { background: radial-gradient(60% 52% at 50% 48%, #fff, var(--lit) 45%, transparent), var(--wall); overflow: clip; }
-.door a { position: relative; display: grid; justify-items: center; gap: 22px; padding: clamp(70px, 8vw, 120px) 0; }
-.door .rail { position: absolute; z-index: 1; left: 0; right: 0; top: clamp(70px, 8vw, 120px); }
-.door img { height: min(66svh, 124vw); width: auto; margin-top: calc(min(66svh, 124vw) * -0.006); filter: drop-shadow(0 18px 22px rgb(20 22 28 / 0.16)); transform-origin: 50% 0; transition: rotate 0.9s var(--out); }
-.door a:hover img { rotate: -2.5deg; }
-.door a:hover .pill { background: var(--ink); color: #fff; }
-.door h2 { font-size: clamp(30px, 6.4vw, 104px); margin-top: clamp(-70px, -4vw, -26px); position: relative; }
-
 /* ---------- Prenda elegida ---------- */
-.open { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; overflow: hidden; color: var(--ink); background: radial-gradient(90% 70% at 50% 0%, rgb(255 255 255 / 0.9), rgb(240 241 243 / 0.86) 45%, rgb(224 225 227 / 0.9)); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.open { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; overflow: hidden; color: var(--ink); background: var(--veil); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
 .open[open] { display: grid; grid-template-rows: 1fr auto; justify-items: center; animation: fade 0.35s; }
 .open::backdrop { background: none; }
 @keyframes fade { from { opacity: 0; } }
 .piece { touch-action: pan-y; position: relative; width: 100%; perspective: 1600px; animation: come 0.7s var(--out); }
-.piece img { position: absolute; left: 50%; top: 5svh; height: min(72svh, 92vw); max-width: none; translate: -50% 0; transform-origin: 50% 0; backface-visibility: hidden; filter: drop-shadow(0 22px 26px rgb(20 22 28 / 0.14)); transition: transform 0.8s var(--out); }
+.piece img { position: absolute; left: 50%; top: 5svh; height: min(72svh, 92vw); max-width: none; translate: -50% 0; transform-origin: 50% 0; backface-visibility: hidden; filter: drop-shadow(0 22px 26px rgb(var(--shade) / calc(0.14 * var(--deep)))); transition: transform 0.8s var(--out); }
 .piece .b { transform: rotateY(180deg); }
 .piece.flip .f { transform: rotateY(-180deg); }
 .piece.flip .b { transform: none; }
@@ -63,18 +49,18 @@
 .words h2 { font-size: clamp(20px, 2.1vw, 30px); text-align: center; }
 .sides { display: flex; border: 1px solid var(--ink); border-radius: 99px; overflow: hidden; }
 .sides button { min-height: 44px; padding: 0 20px; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; }
-.sides [aria-pressed='true'] { background: var(--ink); color: #fff; }
+.sides [aria-pressed='true'] { background: var(--ink); color: var(--paper); }
 .sides button:focus-visible { outline-offset: -6px; outline-color: currentColor; }
 .x { position: absolute; z-index: 3; right: var(--gut); top: calc(14px + env(safe-area-inset-top, 0px)); min-height: 44px; }
 .x span { font-size: 18px; vertical-align: -2px; margin-left: 4px; }
 .step { position: absolute; z-index: 3; top: 46%; width: 48px; height: 48px; border: 1px solid var(--ink); border-radius: 50%; display: grid; place-items: center; transition: background 0.2s, color 0.2s; }
 .step svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.5; }
-@media (hover: hover) { .step:hover { background: var(--ink); color: #fff; } }
+@media (hover: hover) { .step:hover { background: var(--ink); color: var(--paper); } }
 .prev { left: var(--gut); } .next { right: var(--gut); }
 .tags { position: absolute; z-index: 3; top: 9svh; left: calc(50% + min(36svh, 46vw)); display: flex; gap: 10px; }
-.tag { position: relative; width: 44px; height: 88px; padding-top: 26px; background: #fff; clip-path: polygon(28% 0, 72% 0, 100% 14%, 100% 100%, 0 100%, 0 14%); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; }
+.tag { position: relative; width: 44px; height: 88px; padding-top: 26px; background: #fff; color: #101012; clip-path: polygon(28% 0, 72% 0, 100% 14%, 100% 100%, 0 100%, 0 14%); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; }
 .tag::before { content: ''; position: absolute; top: 9px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--wall); }
-.tag.dark { background: var(--ink); color: #fff; }
+.tag.dark { background: var(--tag); color: #fff; }
 .tag[aria-pressed='true'] { text-decoration: underline; text-underline-offset: 4px; }
 .tag:focus-visible { outline-offset: -5px; outline-color: currentColor; }
 
@@ -82,7 +68,7 @@
   :root { --h: min(48svh, 92vw); }
   .slot { max-width: 24vw; }
   .stage .rail { width: 94vw; }
-  .rack { width: 88vw; }
+  .rack { width: 80vw; }
   .slot.on { max-width: 62vw; flex-grow: 7; }
   .stage .rail, .rack { top: 17%; }
   .caption { top: calc(17% + var(--h) + 4svh); }
@@ -91,3 +77,7 @@
   .step { top: auto; bottom: max(28px, env(safe-area-inset-bottom, 0px)); }
   .tags { left: auto; right: 14px; top: 66px; }
 }
+
+/* La remera negra no se pierde de noche: un poco más de luz y un filo de contraluz */
+[data-theme='dark'] .black img { filter: brightness(1.45) drop-shadow(0 0 1px rgb(255 255 255 / 0.4)) drop-shadow(0 12px 14px rgb(0 0 0 / 0.4)); }
+[data-theme='dark'] .catalogue .pic::before { content: ''; position: absolute; inset: -4% -6%; background: radial-gradient(closest-side, rgb(150 153 162 / 0.3), transparent); }

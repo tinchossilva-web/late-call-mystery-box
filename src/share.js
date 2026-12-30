@@ -1,5 +1,4 @@
 import logoUrl from './wordmark-negro.png';
-import { code39 } from './barcode.js';
 import { PHOTO } from './photos.js';
 
 const load = async (src) => {
@@ -10,8 +9,8 @@ const load = async (src) => {
 };
 
 /** Imagen 1080 × 1350 del resultado, lista para historia o feed. */
-export async function resultImage({ tier, code, when }) {
-  const W = 1080, H = 1350, x = 70, inner = W - x * 2;
+export async function resultImage({ tier }) {
+  const W = 1080, H = 1350, x = 70;
   const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
   const c = canvas.getContext('2d');
   const [logo, photo] = await Promise.all([
@@ -33,15 +32,8 @@ export async function resultImage({ tier, code, when }) {
   const lw = 240;
   c.drawImage(logo, (W - lw) / 2, 56, lw, (lw * logo.naturalHeight) / logo.naturalWidth);
 
-  c.font = '400 32px "Archivo Variable", sans-serif';
-  c.fillText(tier.name, x, 990);
   c.font = '800 118px "Archivo Variable", sans-serif';
-  c.fillText(tier.label, x - 6, 1120);
-  c.font = '400 32px "Archivo Variable", sans-serif';
-  c.textAlign = 'right';
-  [code, 'Lote 000, prueba', when].forEach((t, i) => c.fillText(t, W - x, 980 + i * 50));
-  const { width, bars } = code39(code);
-  bars.forEach(([bx, bw]) => c.fillRect(x + (bx / width) * inner, 1190, (bw / width) * inner, 90));
+  c.fillText(tier.label, x - 6, 1240);
   return new Promise((ok) => canvas.toBlob(ok, 'image/png'));
 }
 

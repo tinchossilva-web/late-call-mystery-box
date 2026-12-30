@@ -1,7 +1,6 @@
-import { TIERS, byId, draw, randomInt, serial } from './tiers.js';
+import { draw, randomInt, serial } from './tiers.js';
 import { CURVE, DURATION, crossings } from './motion.js';
 import { scheduleTicks, setSound, stopSound, unlock } from './audio.js';
-import { code39 } from './barcode.js';
 import { share } from './share.js';
 import { PHOTO } from './photos.js';
 
@@ -95,9 +94,8 @@ async function spin() {
   stopSound(tier.id);
   navigator.vibrate?.(tier.id === 'secreto' ? [60, 80, 60, 80, 200] : 30);
   cards[LAND].classList.add('won');
-  current = { tier, code: serial(), when: clock(new Date()) };
+  current = { tier, code: serial() };
   await new Promise((r) => setTimeout(r, tier.id === 'secreto' ? 1200 : 650));
-  remember();
   reveal();
   $('spin').removeAttribute('aria-disabled');
   $('spin').textContent = 'Atender';
@@ -128,63 +126,19 @@ function flickNeedle(run, times) {
   requestAnimationFrame(frame);
 }
 
-const clock = (d) => d.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-
 /* ---------- Resultado ---------- */
 
-function drawCode(svg, text) {
-  const { width, bars } = code39(text);
-  svg.setAttribute('viewBox', `0 0 ${width} 10`);
-  svg.innerHTML = `<path d="${bars.map(([x, w]) => `M${x} 0h${w}v10h-${w}z`).join('')}"/>`;
-}
-
 function reveal() {
-  const { tier, code, when } = current;
+  const { tier } = current;
   $('r-img').src = PHOTO[tier.id];
-  $('r-name').textContent = tier.name;
-  $('r-line').textContent = tier.line;
   $('r-tier').textContent = tier.label;
-  $('r-serial').textContent = code;
-  $('r-time').textContent = when;
-  $('r-odds').textContent = `${tier.weight} %`;
   $('toast').textContent = '';
-  drawCode($('r-code'), code);
   $('result').showModal();
   $('r-tier').focus({ preventScroll: true });
 }
 
-/* ---------- Registro ---------- */
-
-let log = store.get('lc-log', []).filter((e) => byId[e?.tier]);
-
-function remember() {
-  erased = null;
-  log = [{ tier: current.tier.id, code: current.code, when: current.when }, ...log].slice(0, 10);
-  store.set('lc-log', log);
-  renderLog();
-}
-
-function renderLog() {
-  $('clear').hidden = !log.length && !erased;
-  $('clear').textContent = erased ? 'Deshacer' : 'Borrar registro';
-  if (!log.length) {
-    $('log').innerHTML = '<li class="empty">Todavía no llamó nadie. Atendé la primera.</li>';
-    return;
-  }
-  $('log').replaceChildren(...log.map((e) => {
-    const li = document.createElement('li');
-    li.append(Object.assign(new Image(600, 1150), { src: PHOTO[e.tier], alt: '' }));
-    for (const text of [e.when, byId[e.tier].name, byId[e.tier].label, e.code]) {
-      li.append(Object.assign(document.createElement('span'), { textContent: text }));
-    }
-    return li;
-  }));
-}
-
 /* ---------- Arranque ---------- */
 
-$('tiers').innerHTML = TIERS.map((t) => `
-  <li><img src="${PHOTO[t.id]}" width="600" height="1150" alt="" loading="lazy"><h3>${t.name}</h3><p>${t.label}, ${t.weight} %</p></li>`).join('');
 let sound = store.get('lc-sound', true);
 const showSound = () => {
   setSound(sound);
@@ -198,12 +152,6 @@ $('again').onclick = spin;
 $('result').addEventListener('close', closeCase);
 $('close').onclick = () => $('result').close();
 $('result').onclick = (e) => { if (e.target === e.currentTarget) $('result').close(); };
-let erased = null;
-$('clear').onclick = () => {
-  if (erased) { log = erased; erased = null; } else { erased = log; log = []; }
-  store.set('lc-log', log);
-  renderLog();
-};
 $('share').onclick = async () => {
   $('share').disabled = true;
   try { $('toast').textContent = await share(current); }
@@ -218,5 +166,4 @@ addEventListener('keydown', (e) => {
 
 renderCards();
 place(position);
-renderLog();
 showSound();

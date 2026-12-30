@@ -1,6 +1,8 @@
 # Late Call®, catálogo visual y Mystery Box
 
-Dos páginas: el perchero con el catálogo (`index.html`) y la Mystery Box (`mystery-box.html`). No vende: muestra las prendas. La Mystery Box es una versión de prueba, sin pagos ni premios.
+Perchero y catálogo de Late Call (`index.html`), con modo claro y oscuro. No vende: muestra las prendas.
+
+La Mystery Box (`mystery-box.html`) y el video de portada (`pendiente/`) están en el repo pero no se publican por ahora.
 
 ## Correrla
 
@@ -26,19 +28,18 @@ npm run build    # genera dist/
 | Colores, tipografía y grano | `src/base.css` |
 | Aspecto de la Mystery Box | `src/box.css` |
 | Prendas tapadas de cada nivel | `src/media/` |
-| Video de la portada | `public/img/cara.mp4` |
+| Modo oscuro | bloque `data-theme` de `src/base.css`, `public/tema.js` y `src/tema-boton.js` |
 | Imagen para compartir | `src/share.js` |
-| Cinta, resultado y registro | `src/main.js` |
+| Cinta y resultado de la Mystery Box | `src/main.js` |
 | Textos | `index.html` y `mystery-box.html` |
 | Publicación y cabeceras de seguridad | `vercel.json` |
 
 ## Cómo funciona
 
-- El resultado se sortea **antes** de girar, con las probabilidades que se muestran en la página. La animación solo lo revela, y las prendas de relleno salen con las mismas probabilidades.
+- El resultado se sortea **antes** de girar, con las probabilidades de `src/tiers.js`. La animación solo lo revela, y las prendas de relleno salen con las mismas probabilidades.
 - La cinta es una sola animación de `transform` con `cubic-bezier(0.14, 0, 0.1, 1)` durante 7,6 segundos.
 - Los ticks se calculan invirtiendo esa misma curva y se agendan en el reloj de audio, así que no dependen de los frames.
 - Si la persona pidió menos movimiento en su sistema, el resultado aparece con un fundido.
-- El registro de llamadas queda solo en el navegador de cada persona.
 
 ## Antes de usarla con premios o plata
 

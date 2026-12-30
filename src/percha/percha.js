@@ -1,16 +1,17 @@
 import { PIEZAS } from './piezas.js';
+import '../tema-boton.js';
 
 const $ = (id) => document.getElementById(id);
 const rack = $('rack'), caption = $('caption'), panel = $('open');
 const src = (id, view) => `/ropa/${id}-${view}.webp`;
-const label = (p) => p.color ? `${p.name} — ${p.color}` : p.name;
+const label = (p) => p.color ? `${p.name} ${p.color.toLowerCase()}` : p.name;
 let current = -1;
 
 $('ticker').innerHTML = '<span>Late Call®</span><span>who is calling?</span>'.repeat(24);
 
 const slots = PIEZAS.map((p, i) => {
   const li = document.createElement('li');
-  li.className = 'slot';
+  li.className = p.dark ? 'slot black' : 'slot';
   li.style.setProperty('--i', i);
   li.innerHTML = `<button type="button"><span class="turn"><img class="side" alt="" draggable="false"><img class="front" alt="" draggable="false"></span></button>`;
   const button = li.firstElementChild;
@@ -51,6 +52,7 @@ function show(i) {
   const p = PIEZAS[current];
   $('o-front').src = src(p.id, 'frente'); $('o-front').alt = `${label(p)}, de frente`;
   $('o-back').src = src(p.id, 'espalda'); $('o-back').alt = `${label(p)}, de espalda`;
+  $('o-piece').classList.toggle('black', !!p.dark);
   $('o-name').textContent = p.name;
   side(false);
   const piece = $('o-piece'); piece.style.animation = 'none'; void piece.offsetWidth; piece.style.animation = '';
@@ -96,25 +98,13 @@ $('o-piece').addEventListener('pointerup', (e) => { if (x0 !== null && Math.abs(
 $('pieces').append(...PIEZAS.map((p, i) => {
   const li = document.createElement('li');
   li.innerHTML = '<button type="button"><span class="pic"><img alt="" loading="lazy"><img alt="" loading="lazy"></span><span class="cap"></span></button>';
+  if (p.dark) li.className = 'black';
   const [a, b] = li.querySelectorAll('img');
   a.src = src(p.id, 'frente'); b.src = src(p.id, 'espalda');
   li.querySelector('.cap').textContent = label(p);
   li.firstElementChild.onclick = () => open(i);
   return li;
 }));
-
-/* ---------- Video ---------- */
-const film = $('film'), toggle = $('film-toggle');
-let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const say = () => { toggle.textContent = paused ? 'Reproducir video' : 'Pausar video'; };
-const play = (on) => {
-  if (!on) return film.pause();
-  if (!film.src) film.src = '/img/cara.mp4';
-  film.play().catch((err) => { if (err.name === 'NotAllowedError') { paused = true; say(); } });
-};
-toggle.onclick = () => { paused = !paused; say(); play(!paused); };
-new IntersectionObserver(([e]) => play(e.isIntersecting && !paused), { rootMargin: '20%' }).observe(film);
-say();
 
 const asked = PIEZAS.findIndex((p) => p.id === new URLSearchParams(location.search).get('prenda'));
 if (asked >= 0) { history.replaceState(null, '', location.pathname); open(asked); }

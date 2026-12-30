@@ -7,6 +7,7 @@
   <meta name="description" content="Las prendas de Late Call, colgadas. Elegí una y mirala de cerca.">
   <meta name="theme-color" content="#f3f4f5">
   <meta name="robots" content="noindex">
+  <script src="/tema.js"></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/base.css">
   <link rel="stylesheet" href="/src/percha/percha.css">
@@ -18,7 +19,7 @@
       <header class="top">
         <a href="#catalogo">Catálogo</a>
         <a class="logo" href="/" aria-label="Late Call, inicio"><img src="/src/wordmark-negro.png" width="911" height="259" alt=""></a>
-        <a href="/mystery-box.html">Mystery Box</a>
+        <button type="button" id="theme">Oscuro</button>
       </header>
       <h1 class="sr" id="shop-title">Late Call®, catálogo</h1>
       <div class="stage">
@@ -29,29 +30,13 @@
       <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
     </section>
 
-    <section class="signal" id="senal" aria-labelledby="signal-title">
-      <video id="film" muted loop playsinline preload="none" poster="/img/cara.webp" width="864" height="1080" aria-label="Una cara en blanco y negro parpadea y te mira, con una lágrima rosa cromada"></video>
-      <h2 id="signal-title" lang="en">who is calling?</h2>
-      <button class="pill" type="button" id="film-toggle">Pausar video</button>
-    </section>
-
     <section class="catalogue" id="catalogo" aria-labelledby="cat-title">
       <h2 id="cat-title">Catálogo</h2>
       <ul id="pieces"></ul>
     </section>
-
-    <section class="door" aria-labelledby="door-title">
-      <a href="/mystery-box.html">
-        <span class="rail" aria-hidden="true"><b></b></span>
-        <img src="/src/media/secreto.webp" width="600" height="1150" alt="" loading="lazy">
-        <h2 id="door-title">Mystery Box</h2>
-        <span class="pill">Entrar</span>
-      </a>
-    </section>
   </main>
 
   <footer class="foot">
-    <p lang="en">who are you when nobody’s watching</p>
     <a href="https://www.instagram.com/late.call/" rel="noopener" target="_blank">Instagram</a>
   </footer>
 
