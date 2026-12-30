@@ -10,6 +10,8 @@
 .slot button { position: relative; width: 100%; height: var(--h); margin-top: calc((var(--flange) - var(--bar)) / 2 - var(--h) * 0.011); perspective: 1400px; perspective-origin: 50% 30%; }
 .turn { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 0; transition: transform var(--turn); }
 .turn img { position: absolute; top: 0; left: 50%; height: 100%; width: auto; max-width: none; translate: -50% 0; backface-visibility: hidden; filter: drop-shadow(0 10px 12px rgb(var(--shade) / calc(0.1 * var(--deep)))); transition: opacity 0.22s 0.1s; }
+/* El arrastre de la prenda tapada no le roba el toque a las vecinas */
+.slot.veiled img { pointer-events: none; }
 .turn .front { transform: rotateY(-78deg); opacity: 0; }
 .slot.on .turn { transform: rotateY(78deg); }
 .slot.on .front { opacity: 1; }
@@ -24,13 +26,14 @@
 @keyframes swing { 0% { rotate: -9deg; } 30% { rotate: 6deg; } 55% { rotate: -3deg; } 78% { rotate: 1.2deg; } 100% { rotate: 0deg; } }
 
 /* ---------- Catálogo ---------- */
-.catalogue { padding: clamp(40px, 6vw, 90px) var(--gut) clamp(60px, 9vw, 130px); }
+.catalogue { overflow-x: clip; padding: clamp(40px, 6vw, 90px) var(--gut) clamp(60px, 9vw, 130px); }
 .catalogue h2 { font-size: clamp(22px, 2.4vw, 36px); }
 .catalogue ul { display: grid; max-width: 1320px; margin-inline: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px clamp(10px, 2vw, 34px); margin-top: clamp(24px, 3.4vw, 54px); }
 .catalogue button { display: block; width: 100%; text-align: center; }
 .catalogue .pic { position: relative; display: block; aspect-ratio: 4 / 5; }
 .catalogue img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 0; filter: drop-shadow(0 12px 14px rgb(var(--shade) / calc(0.12 * var(--deep)))); transition: opacity 0.35s; }
 .catalogue img + img { opacity: 0; }
+.catalogue .veiled img { left: -40%; width: 180%; max-width: none; pointer-events: none; }
 .catalogue .cap { display: block; margin-top: 18px; color: var(--mute); font-size: 13px; }
 @media (hover: hover) { .catalogue button:hover img { opacity: 0; } .catalogue button:hover img + img { opacity: 1; } .catalogue button:hover .cap { color: var(--ink); } }
 

@@ -13,7 +13,7 @@ $('ticker').innerHTML = '<span>Late Call®</span><span>who is calling?</span>'.r
 
 const slots = PERCHERO.map((p, i) => {
   const li = document.createElement('li');
-  li.className = p.dark ? 'slot black' : 'slot';
+  li.className = p.dark ? 'slot black' : p.veiled ? 'slot veiled' : 'slot';
   li.style.setProperty('--i', i);
   li.innerHTML = `<button type="button"><span class="turn"><img class="side" alt="" draggable="false"><img class="front" alt="" draggable="false"></span></button>`;
   const button = li.firstElementChild;
@@ -105,6 +105,7 @@ $('pieces').append(...CATALOGO.map((p) => {
   const li = document.createElement('li');
   li.innerHTML = '<button type="button"><span class="pic"><img alt="" loading="lazy"><img alt="" loading="lazy"></span><span class="cap"></span></button>';
   if (p.dark) li.className = 'black';
+  if (p.veiled) li.className = 'veiled';
   const [a, b] = li.querySelectorAll('img');
   a.src = src(p.id, 'frente'); b.src = src(p.id, 'espalda');
   li.querySelector('.cap').textContent = p.name;
