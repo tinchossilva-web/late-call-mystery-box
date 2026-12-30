@@ -108,7 +108,7 @@ $('pieces').append(...CATALOGO.map((p) => {
   const [a, b] = li.querySelectorAll('img');
   a.src = src(p.id, 'frente'); b.src = src(p.id, 'espalda');
   li.querySelector('.cap').textContent = p.name;
-  if (p.sold) li.querySelector('.cap').append(Object.assign(document.createElement('span'), { className: 'sold', textContent: p.sold }));
+  if (p.sold) li.querySelector('.cap').append(' ', Object.assign(document.createElement('span'), { className: 'sold', textContent: p.sold }));
   li.firstElementChild.onclick = () => open(p);
   return li;
 }));
